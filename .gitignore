@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Zig build artifacts
+zig-out/
+zig-cache/
+zig/zig-out/
+zig/zig-cache/
+
+# Superpowers
+.superpowers/
+
+# Editor / OS artifacts
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# WASM copied to public (rebuilt from Zig source)
+public/gol-engine.wasm

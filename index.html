@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Decay of Color</title>
+    <style>
+      /* ---------- Reset & base ---------- */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #050302;
+        font-family: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code",
+          ui-monospace, monospace;
+        color: #ccc;
+      }
+
+      /* ---------- Canvas container ----------
+       * The canvas is 1080x1920 (portrait). We scale it to fit the viewport
+       * while preserving the aspect ratio, centered both axes.
+       */
+      #canvas-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      canvas {
+        /* Scale to fit viewport, maintaining 9:16 aspect ratio */
+        max-width: 100vw;
+        max-height: 100vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* ---------- Error overlay ---------- */
+      #error-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #050302ee;
+        color: #ff6e6e;
+        font-size: 1.1rem;
+        padding: 2rem;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        z-index: 100;
+      }
+
+      #error-overlay.visible {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-container">
+      <canvas id="gpuCanvas" width="1080" height="1920"></canvas>
+    </div>
+
+    <div id="error-overlay">
+      <p id="error-message">WebGPU is not supported in this browser.</p>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
